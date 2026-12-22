@@ -64,7 +64,7 @@ export default function Home() {
         <div className="rule" />
         <dl className="grid grid-cols-1 gap-y-8 py-10 sm:grid-cols-3">
           {[
-            { k: "Merged pull requests", v: "13", note: "into other people's repos" },
+            { k: "Merged pull requests", v: "13", note: "merged, each one linked" },
             { k: "Repositories", v: "8", note: "KubeStellar, OpenKruise, omegaUp" },
             { k: "Projects on this site", v: "3", note: "each with its real status" },
           ].map((s, i) => (

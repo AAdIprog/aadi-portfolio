@@ -14,7 +14,7 @@ import Preloader from "@/components/Preloader";
 const introBoot = `try{if(!sessionStorage.getItem("as-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on")}}catch(e){}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aadi-portfolio.vercel.app"),
+  metadataBase: new URL("https://aadi-portfolio-rho.vercel.app"),
   title: {
     default: "Aadi Shah — frontend and full-stack developer",
     template: "%s — Aadi Shah",

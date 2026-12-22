@@ -127,61 +127,143 @@ export const featured: Project[] = [
 ];
 
 export type OpenSourceEntry = {
-  project: string;
+  /** what the pull request changed, in plain words */
   what: string;
-  reference: string;
-  href?: string;
-  status: "merged" | "open" | "in review" | "unknown";
-  confirmed: boolean;
+  /** repository name inside the project */
+  repo: string;
+  pr: number;
+  href: string;
+  /** merge date, ISO, rendered as e.g. 26 Feb 2026 */
+  merged: string;
 };
 
-export const openSource: OpenSourceEntry[] = [
+export type OpenSourceProject = {
+  project: string;
+  href: string;
+  entries: OpenSourceEntry[];
+};
+
+export const openSource: OpenSourceProject[] = [
   {
     project: "KubeStellar",
-    what: "Thanos metrics status card for the console.",
-    reference: "kubestellar/console#1447",
-    href: "https://github.com/kubestellar/console/pull/1447",
-    status: "merged",
-    confirmed: true,
+    href: "https://github.com/kubestellar",
+    entries: [
+      {
+        what: "A Thanos monitoring status card for the console.",
+        repo: "console",
+        pr: 1447,
+        href: "https://github.com/kubestellar/console/pull/1447",
+        merged: "2026-02-26",
+      },
+      {
+        what: "Removed the placeholder fields from that card's marketplace preset.",
+        repo: "console-marketplace",
+        pr: 86,
+        href: "https://github.com/kubestellar/console-marketplace/pull/86",
+        merged: "2026-02-26",
+      },
+      {
+        what: "Edge styles now update when the theme toggles in the WECS topology view.",
+        repo: "ui",
+        pr: 2394,
+        href: "https://github.com/kubestellar/ui/pull/2394",
+        merged: "2026-02-26",
+      },
+      {
+        what: "Japanese translations for the docs, and pulled the hardcoded strings out so they could be translated.",
+        repo: "docs",
+        pr: 648,
+        href: "https://github.com/kubestellar/docs/pull/648",
+        merged: "2026-01-14",
+      },
+      {
+        what: "The same pass for Italian.",
+        repo: "docs",
+        pr: 623,
+        href: "https://github.com/kubestellar/docs/pull/623",
+        merged: "2026-01-14",
+      },
+    ],
   },
   {
-    project: "KubeStellar",
-    what: "Documentation fixes.",
-    reference: "kubestellar/docs#648, #623",
-    href: "https://github.com/kubestellar/docs/pull/648",
-    status: "merged",
-    confirmed: true,
+    project: "omegaUp",
+    href: "https://github.com/omegaup/omegaup",
+    entries: [
+      {
+        what: "Assignment deadline and an overdue badge in the student assignment card.",
+        repo: "omegaup",
+        pr: 9522,
+        href: "https://github.com/omegaup/omegaup/pull/9522",
+        merged: "2026-03-16",
+      },
+      {
+        what: "Data validation and JSON exception handling in the problem aggregation endpoint.",
+        repo: "omegaup",
+        pr: 9511,
+        href: "https://github.com/omegaup/omegaup/pull/9511",
+        merged: "2026-03-18",
+      },
+      {
+        what: "Removed duplicate polling intervals in the Arena.",
+        repo: "omegaup",
+        pr: 9507,
+        href: "https://github.com/omegaup/omegaup/pull/9507",
+        merged: "2026-03-18",
+      },
+      {
+        what: "Fixed the Docker dev environment when .my.cnf is missing for non-Ubuntu users.",
+        repo: "omegaup",
+        pr: 9490,
+        href: "https://github.com/omegaup/omegaup/pull/9490",
+        merged: "2026-03-11",
+      },
+    ],
   },
   {
-    project: "KubeStellar",
-    what: "Shared UI changes.",
-    reference: "kubestellar/ui#2394",
-    href: "https://github.com/kubestellar/ui/pull/2394",
-    status: "merged",
-    confirmed: true,
-  },
-  {
-    project: "KubeStellar",
-    what: "Marketplace catalogue entry.",
-    reference: "kubestellar/console-marketplace#86",
-    href: "https://github.com/kubestellar/console-marketplace/pull/86",
-    status: "merged",
-    confirmed: true,
+    project: "LLM Sanitizer",
+    href: "https://github.com/mrhapile/LLM-Sanitizer-openenv",
+    entries: [
+      {
+        what: "Aligned the LLM prompt with the grader, and added retry logic for 422 responses.",
+        repo: "LLM-Sanitizer-openenv",
+        pr: 13,
+        href: "https://github.com/mrhapile/LLM-Sanitizer-openenv/pull/13",
+        merged: "2026-04-03",
+      },
+      {
+        what: "Expanded the evaluation dataset to 210 samples.",
+        repo: "LLM-Sanitizer-openenv",
+        pr: 11,
+        href: "https://github.com/mrhapile/LLM-Sanitizer-openenv/pull/11",
+        merged: "2026-04-03",
+      },
+    ],
   },
   {
     project: "OpenKruise",
-    what: "Workloads fix in the CNCF project.",
-    reference: "openkruise/kruise#2303",
-    href: "https://github.com/openkruise/kruise/pull/2303",
-    status: "merged",
-    confirmed: true,
+    href: "https://github.com/openkruise/kruise",
+    entries: [
+      {
+        what: "Added a liveness probe to the manager manifest.",
+        repo: "kruise",
+        pr: 2303,
+        href: "https://github.com/openkruise/kruise/pull/2303",
+        merged: "2026-01-21",
+      },
+    ],
   },
   {
-    project: "Volcano",
-    what: "Contribution to the CNCF batch scheduler.",
-    reference: TBC,
-    status: "unknown",
-    confirmed: false,
+    project: "Innovedam 2026",
+    href: "https://github.com/cynox-66/Team-SPD",
+    entries: [
+      {
+        what: "Integrated frontend: the 3D landing hero, service map readability, and a pass over the codebase map.",
+        repo: "Team-SPD",
+        pr: 15,
+        href: "https://github.com/cynox-66/Team-SPD/pull/15",
+        merged: "2026-11-29",
+      },
+    ],
   },
 ];
 
@@ -217,7 +299,6 @@ export const contact = {
 export const openQuestions = [
   "RailNiyojan: the stack the team used, and a link if one is public.",
   "HSINSITU: whether the repo goes public, and the live URL.",
-  "Volcano: the pull request or issue link, so it can stop saying TBC.",
   "LinkedIn URL and a resume PDF, or say to drop both from the contact page.",
   "Which GitHub contributions you want on the featured list.",
   "Custom domain, and whether the contact form should post anywhere real or just open mail.",

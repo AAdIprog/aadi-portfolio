@@ -4,8 +4,18 @@ import { openSource } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Open source",
-  description: "Contributions Aadi Shah made to other people's projects, with a link to each pull request.",
+  description:
+    "Pull requests Aadi Shah wrote, got reviewed and merged into other people's projects. Every entry links to the pull request itself.",
 };
+
+const total = openSource.reduce((n, group) => n + group.entries.length, 0);
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function when(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${months[m - 1]} ${y}`;
+}
 
 export default function OpenSourcePage() {
   return (
@@ -16,36 +26,57 @@ export default function OpenSourcePage() {
           Code other people <span className="accent">reviewed</span>.
         </h1>
         <p className="lede mt-6">
-          Every entry links to the pull request. No counts I cannot point at, and a proposal is called a proposal.
+          {total} pull requests, merged into {openSource.length} projects that started without me. Every row links to
+          the pull request itself, so you can read the diff and the review.
         </p>
       </Reveal>
 
-      <ul className="mt-14">
-        {openSource.map((o, i) => (
-          <li key={o.reference + i}>
-            <Reveal delay={i * 45}>
-              <div className="grid items-baseline gap-2 border-t border-[color:var(--hair)] py-6 sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:gap-8">
-                <p className="text-[16px] font-medium">{o.project}</p>
-                <div>
-                  <p className="text-[15px] text-[color:var(--ink-70)]">{o.what}</p>
-                  <p className="mono mt-1">
-                    {o.href ? (
-                      <a className="underline-grow" href={o.href} target="_blank" rel="noreferrer noopener">
-                        {o.reference} ↗
-                      </a>
-                    ) : (
-                      <span className="tbc-flag">link to confirm</span>
-                    )}
-                  </p>
-                </div>
-                <span className={`mono sm:text-right ${o.status === "merged" ? "!text-[color:var(--signal)]" : ""}`}>
-                  {o.status === "unknown" ? "to confirm" : o.status}
-                </span>
+      <div className="mt-16">
+        {openSource.map((group, gi) => (
+          <Reveal key={group.project} delay={gi * 40}>
+            <section className="mt-12 first:mt-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-[color:var(--hair)] pb-4">
+                <h2 className="text-[20px] font-medium tracking-[-0.015em]">{group.project}</h2>
+                <p className="mono">
+                  <a
+                    href={group.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="underline-grow !text-[color:var(--ink-70)]"
+                  >
+                    {group.href.replace("https://github.com/", "")} ↗
+                  </a>
+                  <span className="ml-4 text-[color:var(--ink-45)]">
+                    {group.entries.length} merged
+                  </span>
+                </p>
               </div>
-            </Reveal>
-          </li>
+
+              <ul>
+                {group.entries.map((entry) => (
+                  <li
+                    key={entry.href}
+                    className="grid gap-1 border-b border-[color:var(--hair)] py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-10"
+                  >
+                    <p className="text-[15px] leading-relaxed text-[color:var(--ink-70)]">{entry.what}</p>
+                    <p className="mono whitespace-nowrap sm:text-right">
+                      <a
+                        href={entry.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="underline-grow"
+                      >
+                        #{entry.pr} ↗
+                      </a>
+                      <span className="ml-3 text-[color:var(--ink-45)]">{when(entry.merged)}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
