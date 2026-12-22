@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PortraitSwap from "@/components/PortraitSwap";
 import Reveal from "@/components/Reveal";
 import { profile } from "@/lib/content";
 
@@ -36,6 +37,9 @@ export default function About() {
 
       <div className="mt-14 grid gap-12 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
         <Reveal>
+          <div className="mb-10">
+            <PortraitSwap />
+          </div>
           <dl className="border-t border-[color:var(--hair)]">
             {file.map((row) => (
               <div
