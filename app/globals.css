@@ -154,6 +154,14 @@ p, h1, h2, h3, h4 { margin: 0; }
 
 /* the golden-hour scene behind the hero */
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+/* the jet the intro lands: parked in front of the sun, at the same spot and the
+   same size the intro's own jet finishes on, so the hand-off cannot move it */
+.sky__jet {
+  position: absolute; right: 1.5%; top: 14%; width: min(40vw, 460px); aspect-ratio: 1;
+  display: grid; place-items: center; pointer-events: none;
+}
+.sky__jet svg { display: block; width: clamp(56px, 7.2vw, 108px); height: auto; overflow: visible; }
+
 .sky__sun {
   position: absolute; right: 1.5%; top: 14%; width: min(40vw, 460px); aspect-ratio: 1;
   border-radius: 50%;
@@ -447,6 +455,8 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* hero on narrow screens: the sun steps behind and below the name */
 @media (max-width: 640px) {
   .sky__sun { width: min(56vw, 300px); right: -12%; top: 36%; opacity: 0.7; }
+  .sky__jet { width: min(56vw, 300px); right: -12%; top: 36%; }
+  .sky__jet svg { width: 56px; }
   .hero-name { font-size: clamp(3.2rem, 20vw, 6rem); }
 }
 
