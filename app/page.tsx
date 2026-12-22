@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 import SkyScene from "@/components/SkyScene";
+import HeroName from "@/components/HeroName";
 import Rolling from "@/components/Rolling";
 import TransitionLink from "@/components/TransitionLink";
 import { featured, profile } from "@/lib/content";
@@ -19,9 +20,7 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={60}>
-          <h1 className="display h1 mt-6 max-w-[13ch]">
-            Aadi <span className="accent">Shah</span>
-          </h1>
+          <HeroName first="Aadi" last="Shah" />
         </Reveal>
 
         <Reveal delay={120}>

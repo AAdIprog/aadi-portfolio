@@ -9,8 +9,8 @@ export default function SkyScene() {
       <div className="sky__sun" />
       <div className="sky__runway" />
       <svg className="sky__hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
-        <path d="M0 210 L180 168 L330 196 L520 150 L700 190 L880 156 L1060 198 L1240 164 L1440 200 L1440 260 L0 260 Z" fill="#231a33" opacity="0.85" />
-        <path d="M0 236 L200 210 L420 238 L640 206 L860 240 L1080 212 L1300 242 L1440 224 L1440 260 L0 260 Z" fill="#150f22" />
+        <path d="M0 210 L180 168 L330 196 L520 150 L700 190 L880 156 L1060 198 L1240 164 L1440 200 L1440 260 L0 260 Z" fill="#33190f" opacity="0.85" />
+        <path d="M0 236 L200 210 L420 238 L640 206 L860 240 L1080 212 L1300 242 L1440 224 L1440 260 L0 260 Z" fill="#1b0f0b" />
       </svg>
       <div className="sky__grain" />
     </div>
