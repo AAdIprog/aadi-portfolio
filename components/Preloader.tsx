@@ -38,70 +38,126 @@ type Path = { xs: number[]; ys: number[]; cum: number[]; ang: number[]; total: n
 
 /** The flight line, sampled once per viewport: entry, loop, run-out past the sun. */
 function buildPath(w: number, h: number, restX: number, restY: number): Path {
-  const flightY = restY;
-  const R = Math.min(130, h * 0.16, w * 0.24);
-  const loopX = restX - Math.min(w * 0.18, 240);
-  const cx = loopX;
-  const cy = flightY - R;
-
-  // the ground roll: level along the runway centreline, in from off-screen left
   const runY = h * 0.8;
-  const startX = -w * 0.14;
-  const rotX = w * 0.58; // the runway's end, where the nose comes up
+  const xRot = w * 0.28; // where the nose comes up, part way down the runway
+  const levelX = restX - w * 0.1;
+  const dx = levelX - xRot;
+  const dy = restY - runY;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const ang = Math.atan2(dy, dx); // negative: climbing to the right
+  const phi0 = Math.abs(ang);
 
   const xs: number[] = [];
   const ys: number[] = [];
+  const push = (x: number, y: number) => {
+    xs.push(x);
+    ys.push(y);
+  };
+
+  // 1. the ground roll, level along the runway centreline
+  const startX = -w * 0.14;
   const N0 = 48;
-  for (let i = 0; i <= N0; i++) {
-    const t = i / N0;
-    xs.push(startX + (rotX - startX) * t);
-    ys.push(runY);
-  }
-  // the climb out: an S that leaves the runway flat and arrives at the loop flat
-  const N1 = 96;
+  for (let i = 0; i <= N0; i++) push(startX + (xRot - startX) * (i / N0), runY);
+
+  // 2. rotation: a short arc, the nose comes up off the runway
+  const rRot = Math.min(len * 0.3, 260);
+  const cyR = runY - rRot;
+  const N1 = 24;
   for (let i = 1; i <= N1; i++) {
-    const t = i / N1;
-    const ss = t * t * (3 - 2 * t);
-    xs.push(rotX + (loopX - rotX) * t);
-    ys.push(runY + (flightY - runY) * ss);
+    const phi = (phi0 * i) / N1;
+    push(xRot + rRot * Math.sin(phi), cyR + rRot * Math.cos(phi));
   }
-  // the loop: one full turn, flown at the same speed as the rest of the line
-  const N2 = 96;
+  const arcEndX = xs[xs.length - 1];
+  const arcEndY = ys[ys.length - 1];
+
+  // 3. the climb, straight, on the slant
+  const loopR = Math.min(110, len * 0.3, h * 0.13);
+  const along = Math.max(0, len * 0.42);
+  const entryX = arcEndX + ux * along;
+  const entryY = arcEndY + uy * along;
+  const N2 = 32;
   for (let i = 1; i <= N2; i++) {
-    const th = (i / N2) * Math.PI * 2;
-    xs.push(cx + R * Math.sin(th));
-    ys.push(cy + R * Math.cos(th));
+    const t = i / N2;
+    push(arcEndX + (entryX - arcEndX) * t, arcEndY + (entryY - arcEndY) * t);
   }
-  // across and into the resting spot in front of the sun, where it stays
-  const N3 = 40;
+
+  // 4. the loop, entered on the same slant it climbed on
+  const cxL = entryX - loopR * Math.sin(phi0);
+  const cyL = entryY - loopR * Math.cos(phi0);
+  const N3 = 96;
   for (let i = 1; i <= N3; i++) {
-    const t = i / N3;
-    xs.push(loopX + (restX - loopX) * t);
-    ys.push(flightY);
+    const phi = phi0 + (Math.PI * 2 * i) / N3;
+    push(cxL + loopR * Math.sin(phi), cyL + loopR * Math.cos(phi));
+  }
+
+  // 5. on up the same slant to where it levels off
+  const lvlX = levelX;
+  const lvlY = restY + (runY - restY) * 0.06;
+  const N4 = 24;
+  for (let i = 1; i <= N4; i++) {
+    const t = i / N4;
+    push(entryX + (lvlX - entryX) * t, entryY + (lvlY - entryY) * t);
+  }
+
+  // 6. levelling off, still moving, into the last stretch
+  const d = Math.min(len * 0.22, w * 0.09);
+  const p0x = lvlX;
+  const p0y = lvlY;
+  const p1x = lvlX + ux * d;
+  const p1y = lvlY + uy * d;
+  const p3x = restX - w * 0.02;
+  const p3y = restY;
+  const p2x = p3x - d;
+  const p2y = restY;
+  const N5 = 32;
+  for (let i = 1; i <= N5; i++) {
+    const t = i / N5;
+    const u = 1 - t;
+    push(
+      u * u * u * p0x + 3 * u * u * t * p1x + 3 * u * t * t * p2x + t * t * t * p3x,
+      u * u * u * p0y + 3 * u * u * t * p1y + 3 * u * t * t * p2y + t * t * t * p3y,
+    );
+  }
+
+  // 7. the last stretch into the resting spot in front of the sun
+  const N6 = 12;
+  for (let i = 1; i <= N6; i++) {
+    const t = i / N6;
+    push(p3x + (restX - p3x) * t, restY);
   }
 
   // cumulative length, and a heading that stays continuous through the turn
   const cum: number[] = [0];
-  const ang: number[] = [0];
+  const angs: number[] = [0];
   let prev = 0;
   for (let i = 1; i < xs.length; i++) {
-    const dx = xs[i] - xs[i - 1];
-    const dy = ys[i] - ys[i - 1];
-    cum.push(cum[i - 1] + Math.hypot(dx, dy));
-    let a = Math.atan2(dy, dx);
+    const ddx = xs[i] - xs[i - 1];
+    const ddy = ys[i] - ys[i - 1];
+    cum.push(cum[i - 1] + Math.hypot(ddx, ddy));
+    let a = Math.atan2(ddy, ddx);
     if (i > 1) {
       while (a - prev > Math.PI) a -= Math.PI * 2;
       while (a - prev < -Math.PI) a += Math.PI * 2;
     }
-    ang.push(a);
+    angs.push(a);
     prev = a;
   }
   const total = cum[cum.length - 1];
-  // segment boundaries as path fractions, so the HUD label follows the flight
-  const iClimb = N0;
-  const iLoop = N0 + N1;
-  const iEnd = N0 + N1 + N2;
-  return { xs, ys, cum, ang, total, sRoll: cum[iClimb] / total, sClimb: cum[iLoop] / total, sLoop: cum[iEnd] / total };
+  const iRot = N0;
+  const iLoop = N0 + N1 + N2;
+  const iLoopEnd = iLoop + N3;
+  return {
+    xs,
+    ys,
+    cum,
+    ang: angs,
+    total,
+    sRoll: cum[iRot] / total,
+    sClimb: cum[iLoop] / total,
+    sLoop: cum[iLoopEnd] / total,
+  };
 }
 
 function sample(p: Path, s: number) {
@@ -267,7 +323,7 @@ export default function Preloader() {
             <span
               key={i}
               className="intro__lamp"
-              style={{ left: `${4 + (i / (LAMPS - 1)) * 92}%`, top: i % 2 ? "76%" : "22%" }}
+              style={{ left: `${2 + (i / (LAMPS - 1)) * 96}%`, top: i % 2 ? "76%" : "22%" }}
             />
           ))}
         </div>

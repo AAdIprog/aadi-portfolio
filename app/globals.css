@@ -494,20 +494,20 @@ html.intro-on .intro {
   opacity: 0.7;
 }
 .intro__runway {
-  position: absolute; left: 6%; right: 42%; top: 76%; height: 8%;
-  background: linear-gradient(180deg, rgba(255, 244, 227, 0.06), rgba(255, 244, 227, 0.015));
-  border-top: 1px solid rgba(255, 244, 227, 0.16);
-  border-bottom: 1px solid rgba(255, 244, 227, 0.16);
+  position: absolute; left: 0; right: 0; top: 76%; height: 8%;
+  background: linear-gradient(180deg, rgba(255, 244, 227, 0.035), rgba(255, 244, 227, 0.008));
+  border-top: 1px solid rgba(255, 244, 227, 0.1);
+  border-bottom: 1px solid rgba(255, 244, 227, 0.1);
 }
 .intro__centre {
   position: absolute; left: 0; right: 0; top: 46%; height: 2px;
   background: repeating-linear-gradient(90deg, rgba(255, 244, 227, 0.6) 0 30px, transparent 30px 74px);
   opacity: 0.5;
 }
-.intro__lamps { position: absolute; left: 6%; right: 42%; top: 76%; height: 8%; }
+.intro__lamps { position: absolute; left: 0; right: 0; top: 76%; height: 8%; }
 .intro__bar {
-  position: absolute; left: 6%; right: 42%; top: 88%; height: 2px;
-  background: rgba(255, 244, 227, 0.13);
+  position: absolute; left: 0; right: 0; top: 88%; height: 2px;
+  background: rgba(255, 244, 227, 0.1);
 }
 .intro__barfill {
   display: block; height: 100%; width: 0;
