@@ -43,7 +43,7 @@ export default function OpenSourcePage() {
           {[
             { k: "Merged pull requests", v: String(total) },
             { k: "Projects", v: String(projects) },
-            { k: "Between", v: "Jan and Apr 2026" },
+            { k: "Since", v: "Jan 2026" },
           ].map((s) => (
             <div key={s.k} className="sm:border-l sm:border-[color:var(--hair)] sm:pl-6 sm:first:border-l-0 sm:first:pl-0">
               <p className="display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-none">{s.v}</p>
