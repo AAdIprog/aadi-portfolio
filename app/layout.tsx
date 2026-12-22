@@ -3,6 +3,15 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Preloader from "@/components/Preloader";
+
+/**
+ * Runs before anything paints. It decides once, up front, whether the intro
+ * plays: only when JS is available, motion is welcome, and this session has not
+ * seen it. No class means no overlay, which is how no-JS and reduced-motion
+ * fall straight through to the hero.
+ */
+const introBoot = `try{if(!sessionStorage.getItem("as-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on")}}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aadi-portfolio.vercel.app"),
@@ -30,6 +39,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" id="top">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introBoot }} />
+        <Preloader />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
