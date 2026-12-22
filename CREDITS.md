@@ -9,8 +9,9 @@
 
 ## Fonts
 
-Loaded through `next/font` (self-hosted at build time), all SIL Open Font
-License 1.1:
+Self-hosted as variable woff2 files in `public/fonts/`, declared with plain
+`@font-face` in `app/globals.css`. Nothing is fetched at build time. All SIL
+Open Font License 1.1:
 
 - Inter — Rasmus Andersson
 - Oswald — Vernon Adams, Kalapi Gajjar, Cyreal

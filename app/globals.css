@@ -3,11 +3,40 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
+   FONTS — self-hosted variable woff2, committed in /public/fonts.
+   No network fetch at build time, no next/font dependency.
+------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/Oswald.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
    DESIGN TOKENS
    Dark cockpit HUD is the default. The golden-hour variant is a token
    swap only: <html data-theme="golden"> — no component changes.
 ------------------------------------------------------------------- */
 :root {
+  --font-display: 'Oswald';
+  --font-sans: 'Inter';
+  --font-mono: 'JetBrains Mono';
   --bg: #04070b;
   --bg-raise: #070d14;
   --panel: rgba(9, 17, 25, 0.72);
