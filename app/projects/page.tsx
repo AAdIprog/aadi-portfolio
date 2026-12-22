@@ -24,7 +24,7 @@ export default function ProjectsPage() {
       <Reveal>
         <p className="mono">Work</p>
         <h1 className="display h1 mt-4 max-w-[13ch]">
-          Four things, <span className="accent">honestly</span> labelled.
+          Three things, <span className="accent">honestly</span> labelled.
         </h1>
         <p className="lede mt-6">
           Each one states what I actually did and where it stands. If a teammate built the hard part, the case study

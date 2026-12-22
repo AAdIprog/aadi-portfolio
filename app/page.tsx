@@ -7,7 +7,7 @@ import Rolling from "@/components/Rolling";
 import TransitionLink from "@/components/TransitionLink";
 import { featured, profile } from "@/lib/content";
 
-const shown = featured.slice(0, 3);
+const shown = featured;
 
 export default function Home() {
   return (
@@ -66,7 +66,7 @@ export default function Home() {
           {[
             { k: "Merged pull requests", v: "13", note: "into other people's repos" },
             { k: "Repositories", v: "8", note: "KubeStellar, OpenKruise, omegaUp" },
-            { k: "Projects on this site", v: "4", note: "each with its real status" },
+            { k: "Projects on this site", v: "3", note: "each with its real status" },
           ].map((s, i) => (
             <Reveal key={s.k} delay={i * 70}>
               <div className="flex items-baseline gap-4">
@@ -89,7 +89,7 @@ export default function Home() {
         <div className="flex items-baseline justify-between">
           <h2 className="mono">Selected work</h2>
           <Link href="/projects" className="mono underline-grow">
-            All four
+            All three
           </Link>
         </div>
 

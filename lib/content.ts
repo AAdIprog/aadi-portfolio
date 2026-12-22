@@ -63,9 +63,9 @@ export const featured: Project[] = [
     roleNote:
       "The optimiser and the solver are my teammates' work, not mine. My part was the research that framed the problem and the data the model was tested against.",
     stack: [TBC],
-    status: "Smart India Hackathon team project",
+    status: "Smart India Hackathon, round two",
     statusKind: "team",
-    outcome: TBC,
+    outcome: "Reached the second round at Smart India Hackathon; not shortlisted for the offline finals.",
     links: [],
     problem:
       "Maintenance blocks on a running railway network have to be scheduled without stranding trains, and the constraints are ugly: track sections, timings, and knock-on delays.",
@@ -73,47 +73,30 @@ export const featured: Project[] = [
       "The team built a planning system that proposes block schedules and scores them against the constraints.",
     contribution:
       "I did the groundwork rather than the algorithm: research into how blocks are actually planned, building the sample data the solver ran on, and checking whether the assumptions the model was making survived contact with that data.",
-    result: TBC,
+    result:
+      "We got through to the second round. We were not shortlisted for the final offline round, so the system stayed a hackathon build rather than a deployed one.",
     changes: TBC,
     blip: { x: 34, y: 38 },
     featured: true,
   },
   {
-    slug: "dispedge",
-    name: "DispEdge",
-    objective: "Chargeback decision-support tool built on the Razorpay Disputes API.",
-    role: TBC,
-    stack: [TBC],
-    status: "Razorpay AI Buildathon, Track 02",
-    statusKind: "unknown",
-    outcome: TBC,
-    links: [],
-    problem:
-      "Every chargeback a merchant receives is a small judgement call: fight it, accept it, or ask for more evidence, usually under time pressure and without a clear record of what worked before.",
-    approach:
-      "DispEdge reads disputes through the Razorpay Disputes API and puts the decision in front of the merchant with the evidence that supports it.",
-    contribution: TBC,
-    result: TBC,
-    changes: TBC,
-    blip: { x: 62, y: 30 },
-    featured: true,
-  },
-  {
     slug: "hsinsitu",
     name: "HSINSITU",
-    objective: "Portfolio website for my first freelance client.",
-    role: "Design and build, freelance.",
+    objective: "A client site with its own CMS, so the client changes anything on the page without touching code.",
+    role: "Design, build and the CMS, freelance.",
     stack: [TBC],
     status: "Client project",
     statusKind: "deployed",
-    outcome: TBC,
+    outcome: "Delivered with a custom CMS the client runs themselves.",
     links: [],
     problem:
-      "A first freelance client needed a portfolio site that looked like their work rather than a template with their name dropped into it.",
+      "The client needed their own site, and needed to keep changing it after launch without coming back to me for every line of copy, every image and every section.",
     approach:
-      "Designed and built end to end as the studio's first client delivery.",
-    contribution: TBC,
-    result: TBC,
+      "It started as a frontend. The part that made it worth having was the CMS on top: a layer where the client adds, removes or reorders anything on the page themselves.",
+    contribution:
+      "The site and the CMS behind it. Everything a visitor sees is something the client can change, without opening a code editor or asking me.",
+    result:
+      "Handed over as a site the client edits on their own: content changes no longer need a developer in the loop.",
     changes: TBC,
     blip: { x: 48, y: 62 },
     featured: true,
@@ -233,9 +216,8 @@ export const contact = {
 
 /** Every unconfirmed field, for /review. Kept in sync by hand with the data above. */
 export const openQuestions = [
-  "RailNiyojan: what the outcome was, what stack the team used, whether it is public, and a link.",
-  "DispEdge: your role, whether it is built, a prototype or still a PRD, the stack, and a link.",
-  "HSINSITU: the live link and a one-line description of what you delivered.",
+  "RailNiyojan: the stack the team used, and a link if one is public.",
+  "HSINSITU: the live URL, and the stack the CMS runs on.",
   "Volcano: the pull request or issue link, so it can stop saying TBC.",
   "LinkedIn URL and a resume PDF, or say to drop both from the contact page.",
   "Which GitHub contributions you want on the featured list.",

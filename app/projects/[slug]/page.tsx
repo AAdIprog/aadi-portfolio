@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import Shot from "@/components/Shot";
 import Tbc from "@/components/Tbc";
-import { featured } from "@/lib/content";
+import { featured, TBC } from "@/lib/content";
 
 export function generateStaticParams() {
   return featured.map((p) => ({ slug: p.slug }));
@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     { k: "My specific contribution", v: p.contribution },
     { k: "Result", v: p.result },
     { k: "What I would change", v: p.changes },
-  ];
+  ].filter((r) => r.v && r.v !== TBC);
 
   return (
     <article className="mx-auto max-w-shell px-5 pb-24 pt-12 sm:px-8">
