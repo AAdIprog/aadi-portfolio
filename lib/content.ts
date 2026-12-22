@@ -62,15 +62,15 @@ export const featured: Project[] = [
     role: "Research, sample data and assumption validation.",
     roleNote:
       "The optimiser and the solver are my teammates' work, not mine. My part was the research that framed the problem and the data the model was tested against.",
-    stack: [TBC],
+    stack: ["Next.js", "React", "TypeScript", "FastAPI", "OR-Tools", "Postgres"],
     status: "Smart India Hackathon",
     statusKind: "team",
     outcome: "Reached the second round at Smart India Hackathon; not shortlisted for the offline finals.",
-    links: [],
+    links: [{ label: "Team repository", href: "https://github.com/cynox-66/Aavart" }],
     problem:
       "Maintenance blocks on a running railway network have to be scheduled without stranding trains, and the constraints are ugly: track sections, timings, and knock-on delays.",
     approach:
-      "The team built a planning system that proposes block schedules and scores them against the constraints.",
+      "The team built a planning system that proposes block schedules and scores them against the constraints: OR-Tools solving behind a FastAPI service, a Next.js interface on top of it.",
     contribution:
       "I did the groundwork rather than the algorithm: research into how blocks are actually planned, building the sample data the solver ran on, and checking whether the assumptions the model was making survived contact with that data.",
     result:
@@ -135,6 +135,8 @@ export type OpenSourceEntry = {
   href: string;
   /** merge date, ISO, rendered as e.g. 26 Feb 2026 */
   merged: string;
+  /** the ones linked on the page */
+  highlight?: boolean;
 };
 
 export type OpenSourceProject = {
@@ -153,6 +155,7 @@ export const openSource: OpenSourceProject[] = [
         repo: "console",
         pr: 1447,
         href: "https://github.com/kubestellar/console/pull/1447",
+        highlight: true,
         merged: "2026-02-26",
       },
       {
@@ -174,6 +177,7 @@ export const openSource: OpenSourceProject[] = [
         repo: "docs",
         pr: 648,
         href: "https://github.com/kubestellar/docs/pull/648",
+        highlight: true,
         merged: "2026-01-14",
       },
       {
@@ -194,6 +198,7 @@ export const openSource: OpenSourceProject[] = [
         repo: "omegaup",
         pr: 9522,
         href: "https://github.com/omegaup/omegaup/pull/9522",
+        highlight: true,
         merged: "2026-03-16",
       },
       {
@@ -228,6 +233,7 @@ export const openSource: OpenSourceProject[] = [
         repo: "LLM-Sanitizer-openenv",
         pr: 13,
         href: "https://github.com/mrhapile/LLM-Sanitizer-openenv/pull/13",
+        highlight: true,
         merged: "2026-04-03",
       },
       {
@@ -248,6 +254,7 @@ export const openSource: OpenSourceProject[] = [
         repo: "kruise",
         pr: 2303,
         href: "https://github.com/openkruise/kruise/pull/2303",
+        highlight: true,
         merged: "2026-01-21",
       },
     ],
