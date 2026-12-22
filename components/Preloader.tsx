@@ -34,7 +34,7 @@ const pathAt = (t: number) => {
   return 0.966 + 0.0683 * (u - (u * u) / 2);
 };
 
-type Path = { xs: number[]; ys: number[]; cum: number[]; ang: number[]; total: number };
+type Path = { xs: number[]; ys: number[]; cum: number[]; ang: number[]; total: number; sRoll: number; sClimb: number; sLoop: number };
 
 /** The flight line, sampled once per viewport: entry, loop, run-out past the sun. */
 function buildPath(w: number, h: number, restX: number, restY: number): Path {
@@ -97,7 +97,11 @@ function buildPath(w: number, h: number, restX: number, restY: number): Path {
     prev = a;
   }
   const total = cum[cum.length - 1];
-  return { xs, ys, cum, ang, total };
+  // segment boundaries as path fractions, so the HUD label follows the flight
+  const iClimb = N0;
+  const iLoop = N0 + N1;
+  const iEnd = N0 + N1 + N2;
+  return { xs, ys, cum, ang, total, sRoll: cum[iClimb] / total, sClimb: cum[iLoop] / total, sLoop: cum[iEnd] / total };
 }
 
 function sample(p: Path, s: number) {
@@ -211,7 +215,8 @@ export default function Preloader() {
       if (barFill.current) barFill.current.style.width = `${barP * 100}%`;
       if (count.current) count.current.textContent = `${String(Math.round(barP * 100)).padStart(2, "0")}%`;
       if (phase.current) {
-        phase.current.textContent = s < 0.45 ? "Climb" : s < 0.88 ? "Loop" : "Final";
+        phase.current.textContent =
+          s < p.sRoll ? "Roll" : s < p.sClimb ? "Climb" : s < p.sLoop ? "Loop" : "Final";
       }
 
       const lit = Math.round(clamp01(barP / 0.5) * LAMPS);
