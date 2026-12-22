@@ -74,7 +74,7 @@ export const featured: Project[] = [
     contribution:
       "I did the groundwork rather than the algorithm: research into how blocks are actually planned, building the sample data the solver ran on, and checking whether the assumptions the model was making survived contact with that data.",
     result:
-      "We got through to the second round. We were not shortlisted for the final offline round, so the system stayed a hackathon build rather than a deployed one.",
+      "We got through to the second round at Smart India Hackathon and were not shortlisted for the offline finals.",
     changes: TBC,
     blip: { x: 34, y: 38 },
     featured: true,
@@ -84,7 +84,7 @@ export const featured: Project[] = [
     name: "HSINSITU",
     objective: "A client site with its own CMS, so the client changes anything on the page without touching code.",
     role: "Design, build and the CMS, freelance.",
-    stack: [TBC],
+    stack: ["React 19", "Vite", "tRPC", "Express", "Supabase"],
     status: "Client project",
     statusKind: "deployed",
     outcome: "Delivered with a custom CMS the client runs themselves.",
@@ -92,11 +92,11 @@ export const featured: Project[] = [
     problem:
       "The client needed their own site, and needed to keep changing it after launch without coming back to me for every line of copy, every image and every section.",
     approach:
-      "It started as a frontend. The part that made it worth having was the CMS on top: a layer where the client adds, removes or reorders anything on the page themselves.",
+      "The site renders from data rather than hard-coded sections. Every section of every page is one row in a single table, and an admin panel writes those rows.",
     contribution:
-      "The site and the CMS behind it. Everything a visitor sees is something the client can change, without opening a code editor or asking me.",
+      "The CMS. A page_content table holds every section of every page as one row: page, section, title, subtitle, body, image, button text, link, and a draft or published flag. An admin panel at /admin edits those rows, with separate tables for projects, services and testimonials. React 19 and Vite on the front, Express over tRPC behind it, Supabase for Postgres, auth and image storage.",
     result:
-      "Handed over as a site the client edits on their own: content changes no longer need a developer in the loop.",
+      "Content is added, removed or rewritten from /admin and published from there. The client changes the site without touching code and without me.",
     changes: TBC,
     blip: { x: 48, y: 62 },
     featured: true,
@@ -120,8 +120,7 @@ export const featured: Project[] = [
     contribution:
       "The card itself: loading and error states, demo data for the empty case, and the Add-card modal wired into the existing registry.",
     result: "Merged as kubestellar/console#1447, six files changed, reviewed by a maintainer.",
-    changes:
-      "With more time I would have added unit tests around the error states rather than relying on manual checks.",
+    changes: TBC,
     blip: { x: 72, y: 58 },
     featured: false,
   },
@@ -217,7 +216,7 @@ export const contact = {
 /** Every unconfirmed field, for /review. Kept in sync by hand with the data above. */
 export const openQuestions = [
   "RailNiyojan: the stack the team used, and a link if one is public.",
-  "HSINSITU: the live URL, and the stack the CMS runs on.",
+  "HSINSITU: whether the repo goes public, and the live URL.",
   "Volcano: the pull request or issue link, so it can stop saying TBC.",
   "LinkedIn URL and a resume PDF, or say to drop both from the contact page.",
   "Which GitHub contributions you want on the featured list.",
