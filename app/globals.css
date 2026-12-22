@@ -152,6 +152,50 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 .nav-item:hover em { color: var(--signal); }
 
+/* nav: the flight names are the only labels now, so they carry the nav */
+.nav-link {
+  position: relative;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-70);
+  line-height: 1.1;
+  transition: color 0.2s var(--ease);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+  opacity: 0.7;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-link.is-active { color: var(--signal); }
+.nav-link.is-active::after { transform: scaleX(1); background: var(--signal); opacity: 1; }
+
+.menu-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 12px;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.menu-link .mono { color: var(--ink-45); }
+.menu-link.is-active { color: var(--signal); }
+.menu-link.is-active .mono { color: var(--signal); }
+
 /* the golden-hour scene behind the hero */
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 /* the jet the intro lands: parked in front of the sun, at the same spot and the
