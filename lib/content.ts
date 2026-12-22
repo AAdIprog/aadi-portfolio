@@ -279,26 +279,26 @@ export const stackGroups = [
     id: "front",
     label: "Airframe",
     caption: "What the thing you click is made of",
-    items: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "MUI", "HTML5", "CSS3", "Vite"],
   },
   {
     id: "systems",
     label: "Avionics",
     caption: "What runs underneath it",
-    items: ["Java", "Node", "Postgres"],
+    items: ["Node.js", "Express", "REST APIs", "WebSocket", "Python", "Java", "Go", "Rust", "PostgreSQL", "MongoDB", "Firebase", "Electron"],
   },
   {
     id: "ship",
     label: "Ground crew",
     caption: "How it gets to the runway",
-    items: ["Sanity CMS", "Vercel", "Git and GitHub"],
+    items: ["Docker", "Kubernetes", "GitHub Actions", "Prometheus", "Grafana", "Linux", "Bash", "Nginx", "AWS", "Git", "Figma"],
   },
 ];
 
 export const contact = {
   email: "aadishah132@gmail.com",
   github: "https://github.com/AAdIprog",
-  linkedin: TBC,
+  linkedin: "https://www.linkedin.com/in/aadishah-",
   resume: TBC,
 };
 
@@ -306,7 +306,6 @@ export const contact = {
 export const openQuestions = [
   "RailNiyojan: the stack the team used, and a link if one is public.",
   "HSINSITU: whether the repo goes public, and the live URL.",
-  "LinkedIn URL and a resume PDF, or say to drop both from the contact page.",
   "Which GitHub contributions you want on the featured list.",
   "Custom domain, and whether the contact form should post anywhere real or just open mail.",
 ];

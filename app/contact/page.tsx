@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import Tbc from "@/components/Tbc";
 import ContactPanel from "@/components/ContactPanel";
 import { contact } from "@/lib/content";
 
@@ -46,10 +45,15 @@ export default function ContactPage() {
           </a>
         </div>
         <div>
-          <p className="mono">Also</p>
-          <p className="mt-2 text-[15px] text-[color:var(--ink-70)]">
-            LinkedIn <Tbc value={contact.linkedin} /> · Resume <Tbc value={contact.resume} />
-          </p>
+          <p className="mono">LinkedIn</p>
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-2 block underline-grow text-[15px]"
+          >
+            linkedin.com/in/aadishah- ↗
+          </a>
         </div>
       </div>
     </div>
