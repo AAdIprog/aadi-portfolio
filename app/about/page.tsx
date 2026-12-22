@@ -40,10 +40,10 @@ export default function About() {
             {file.map((row) => (
               <div
                 key={row.k}
-                className="flex items-baseline justify-between gap-6 border-b border-[color:var(--hair)] py-4"
+                className="flex flex-col gap-1 border-b border-[color:var(--hair)] py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
                 <dt className="mono">{row.k}</dt>
-                <dd className="text-right text-[15px] leading-snug">{row.v}</dd>
+                <dd className="text-[15px] leading-snug sm:text-right">{row.v}</dd>
               </div>
             ))}
           </dl>
