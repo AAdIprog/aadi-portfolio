@@ -33,8 +33,8 @@ export default function OpenSourcePage() {
 
       <div className="mt-16">
         {openSource.map((group, gi) => (
-          <Reveal key={group.project} delay={gi * 40}>
-            <section className="mt-12 first:mt-0">
+          <Reveal key={group.project} delay={gi * 40} className="mt-16 first:mt-0">
+            <section>
               <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-[color:var(--hair)] pb-4">
                 <h2 className="text-[20px] font-medium tracking-[-0.015em]">{group.project}</h2>
                 <p className="mono">
