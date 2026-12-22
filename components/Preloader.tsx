@@ -238,7 +238,10 @@ export default function Preloader() {
 
       // where the jet comes to rest: the hero's own parked jet in front of the
       // sun, measured not guessed, so the hand-off cannot move it
-      const restEl = document.querySelector<HTMLElement>(".sky__jet") ?? sun.current;
+      const restEl =
+        document.querySelector<HTMLElement>(".sky__jet svg") ??
+        document.querySelector<HTMLElement>(".sky__jet") ??
+        sun.current;
       let restX = w * 0.84;
       let restY = h * 0.32;
       if (restEl) {

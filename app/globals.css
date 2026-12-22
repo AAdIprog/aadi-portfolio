@@ -455,7 +455,9 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* hero on narrow screens: the sun steps behind and below the name */
 @media (max-width: 640px) {
   .sky__sun { width: min(56vw, 300px); right: -12%; top: 36%; opacity: 0.7; }
-  .sky__jet { width: min(56vw, 300px); right: -12%; top: 36%; }
+  /* on a phone the copy runs under the sun, so the jet sits in the upper part
+     of the disc, clear of the text, still inside the light */
+  .sky__jet { width: min(56vw, 300px); right: -12%; top: 36%; place-items: start center; padding-top: 11%; }
   .sky__jet svg { width: 56px; }
   .hero-name { font-size: clamp(3.2rem, 20vw, 6rem); }
 }
