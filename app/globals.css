@@ -14,6 +14,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Oswald";
+  src: url("/fonts/Oswald.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "JetBrains Mono";
   src: url("/fonts/JetBrainsMono.woff2") format("woff2");
   font-weight: 100 800;
@@ -29,20 +36,22 @@
 ------------------------------------------------------------------- */
 :root {
   --font-sans: "Inter";
+  --font-display: "Oswald";
   --font-mono: "JetBrains Mono";
 
-  --paper: #f3eee6;
-  --paper-2: #ebe4d9;
-  --paper-3: #e2d9cc;
-  --ink: #14130f;
-  --ink-70: rgba(20, 19, 15, 0.7);
-  --ink-45: rgba(20, 19, 15, 0.45);
-  --hair: rgba(20, 19, 15, 0.14);
-  --signal: #ff3d00;
+  /* two quiet colours: deep indigo night, warm cream. one loud: amber. */
+  --paper: #0e1830;
+  --paper-2: #16213c;
+  --paper-3: #1d2a48;
+  --ink: #fff4e3;
+  --ink-70: rgba(255, 244, 227, 0.74);
+  --ink-45: rgba(255, 244, 227, 0.5);
+  --hair: rgba(255, 244, 227, 0.18);
+  --signal: #f5a44a;
 
-  --ink-rgb: 20 19 15;
-  --paper-rgb: 243 238 230;
-  --signal-rgb: 255 61 0;
+  --ink-rgb: 255 244 227;
+  --paper-rgb: 14 24 48;
+  --signal-rgb: 245 164 74;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
@@ -54,7 +63,12 @@ html, body { max-width: 100vw; }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(ellipse 90% 55% at 78% 12%, rgba(255, 176, 92, 0.28), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(88, 62, 140, 0.35), transparent 65%),
+    linear-gradient(180deg, #0b1329 0%, #1a1b3a 45%, #3a2340 100%);
+  background-attachment: fixed;
+  background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
@@ -63,7 +77,7 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--signal); color: var(--paper); }
+::selection { background: var(--signal); color: #1a1206; }
 
 a { color: inherit; text-decoration: none; }
 img, video { display: block; max-width: 100%; }
@@ -82,14 +96,16 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 
 .display {
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 0.86;
+  text-transform: uppercase;
 }
 
-.h1 { font-size: clamp(2.8rem, 9vw, 7rem); }
-.h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); letter-spacing: -0.035em; line-height: 0.98; }
-.h3 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.1; }
+.h1 { font-size: clamp(3rem, 10.5vw, 8rem); }
+.h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); }
 
 .lede {
   font-size: clamp(1rem, 1.25vw, 1.18rem);
@@ -99,6 +115,43 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 
 .accent { color: var(--signal); }
+
+/* nav item: label over its flight metaphor */
+.nav-item { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1.1; }
+.nav-item em {
+  font-style: normal;
+  font-family: var(--font-mono), monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-45);
+  text-transform: uppercase;
+}
+.nav-item:hover em { color: var(--signal); }
+
+/* the golden-hour scene behind the hero */
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.sky__sun {
+  position: absolute; right: 8%; top: 18%; width: min(38vw, 420px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffdca4 0%, #ffc069 45%, rgba(255, 154, 74, 0.35) 70%, transparent 72%);
+  filter: blur(0.4px);
+  opacity: 0.9;
+}
+.sky__hills { position: absolute; inset-inline: 0; bottom: 0; height: 34%; }
+.sky__runway {
+  position: absolute; bottom: 0; left: 50%; width: 46%; height: 26%;
+  transform: translateX(-50%) perspective(320px) rotateX(58deg);
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 244, 227, 0.55) 0 6px, transparent 6px 34px) center/2px 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 244, 227, 0.1), transparent);
+  opacity: 0.5;
+  mask-image: linear-gradient(180deg, transparent, #000 60%);
+}
+.sky__grain {
+  position: absolute; inset: 0; opacity: 0.16; mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255,255,255,0.35) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
 
 .rule { height: 1px; width: 100%; background: var(--hair); }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
+import SkyScene from "@/components/SkyScene";
 import Rolling from "@/components/Rolling";
 import TransitionLink from "@/components/TransitionLink";
 import { featured, profile } from "@/lib/content";
@@ -11,21 +12,23 @@ export default function Home() {
   return (
     <>
       {/* ---------------- hero ---------------- */}
-      <section className="mx-auto max-w-shell px-5 pb-16 pt-[clamp(3rem,10vh,7rem)] sm:px-8">
+      <section className="relative isolate mx-auto max-w-shell overflow-hidden px-5 pb-14 pt-[clamp(2.5rem,9vh,6rem)] sm:px-8">
+        <SkyScene />
         <Reveal>
-          <p className="mono">Frontend and full stack · {profile.base}</p>
+          <p className="mono">Home — runway</p>
         </Reveal>
 
         <Reveal delay={60}>
-          <h1 className="display h1 mt-6 max-w-[15ch]">
-            Interfaces that <span className="accent">hold</span> up.
+          <h1 className="display h1 mt-6 max-w-[13ch]">
+            Aadi <span className="accent">Shah</span>
           </h1>
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="lede mt-8">
-            I&apos;m Aadi. I build them in React and TypeScript, and I spend the last ten percent on the parts people
-            feel but never notice: the press, the transition, the moment a slow image arrives.
+          <p className="lede mt-7 max-w-[52ch]">
+            Frontend and full-stack developer in Pune. I build interfaces in React and TypeScript, and I spend the last
+            ten percent on the parts people feel but never notice: the press, the transition, the moment a slow image
+            arrives.
           </p>
         </Reveal>
 
@@ -38,10 +41,23 @@ export default function Home() {
               </Link>
             </Magnetic>
             <Link href="/contact" className="mono underline-grow">
-              Or say hello
+              Radio tower · say hello
             </Link>
           </div>
         </Reveal>
+        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-[color:var(--hair)] pt-6 sm:grid-cols-4">
+          {[
+            { k: "Base", v: profile.base },
+            { k: "Training", v: `${profile.training} · ${profile.graduation}` },
+            { k: "Squadron", v: "CNCF open source" },
+            { k: "Studio", v: "Kachmo · co-founder" },
+          ].map((r) => (
+            <div key={r.k}>
+              <p className="mono">{r.k}</p>
+              <p className="mt-1 text-[13.5px] leading-snug text-[color:var(--ink)]">{r.v}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ---------------- receipts ---------------- */}

@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const routes = [
-  { href: "/projects", label: "Work" },
-  { href: "/open-source", label: "Open source" },
-  { href: "/stack", label: "Stack" },
-  { href: "/about", label: "About" },
+  { href: "/projects", label: "Work", meta: "Mission logs" },
+  { href: "/open-source", label: "Open source", meta: "Squadron ops" },
+  { href: "/stack", label: "Stack", meta: "Cockpit panel" },
+  { href: "/about", label: "About", meta: "Pilot dossier" },
 ];
 
 export default function Nav() {
@@ -25,9 +25,9 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-[color:var(--paper)]/85 backdrop-blur-[6px]">
       <div className="mx-auto flex max-w-shell items-baseline justify-between px-5 py-5 sm:px-8">
-        <Link href="/" className="text-[15px] font-semibold tracking-[-0.02em]">
-          Aadi Shah
-          <span className="accent">.</span>
+        <Link href="/" className="nav-item">
+          <span className="font-display text-[17px] uppercase tracking-[0.06em]">Aadi Shah</span>
+          <em>Call sign · Eddie</em>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-baseline gap-7 sm:flex">
@@ -38,14 +38,16 @@ export default function Nav() {
                 key={r.href}
                 href={r.href}
                 aria-current={active ? "page" : undefined}
-                className={`mono underline-grow press ${active ? "!text-[color:var(--ink)]" : ""}`}
+                className={`nav-item press ${active ? "text-[color:var(--signal)]" : "text-[color:var(--ink)]"}`}
               >
-                {r.label}
+                <span className="text-[13px] tracking-[-0.01em]">{r.label}</span>
+                <em>{r.meta}</em>
               </Link>
             );
           })}
-          <Link href="/contact" className="mono underline-grow press">
-            Contact
+          <Link href="/contact" className="nav-item press text-[color:var(--ink)]">
+            <span className="text-[13px] tracking-[-0.01em]">Contact</span>
+            <em>Radio tower</em>
           </Link>
         </nav>
 

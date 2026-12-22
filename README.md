@@ -36,10 +36,9 @@ pnpm build && pnpm start
 
 ## Design tokens
 
-Everything lives in `app/globals.css`: paper, ink, one signal colour, one
-hairline. Changing the palette is a three-line edit, and the loud colour is
-deliberately used on a single word or a hover state rather than spread across
-buttons.
+Everything lives in `app/globals.css`: two quiet colours, one signal colour,
+one hairline. The loud colour is used on a single word, a hover state, or the
+active nav item, never as a fill across a page.
 
 ## Honesty rules
 
