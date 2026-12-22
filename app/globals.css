@@ -484,8 +484,8 @@ html.intro-on .intro {
   opacity: 0.7;
 }
 .intro__runway {
-  position: absolute; left: 0; right: 0; top: 72%; height: 16%;
-  background: linear-gradient(180deg, rgba(255, 244, 227, 0.055), rgba(255, 244, 227, 0.015));
+  position: absolute; left: 6%; right: 42%; top: 76%; height: 8%;
+  background: linear-gradient(180deg, rgba(255, 244, 227, 0.06), rgba(255, 244, 227, 0.015));
   border-top: 1px solid rgba(255, 244, 227, 0.16);
   border-bottom: 1px solid rgba(255, 244, 227, 0.16);
 }
@@ -494,7 +494,17 @@ html.intro-on .intro {
   background: repeating-linear-gradient(90deg, rgba(255, 244, 227, 0.6) 0 30px, transparent 30px 74px);
   opacity: 0.5;
 }
-.intro__lamps { position: absolute; left: 0; right: 0; top: 72%; height: 16%; }
+.intro__lamps { position: absolute; left: 6%; right: 42%; top: 76%; height: 8%; }
+.intro__bar {
+  position: absolute; left: 6%; right: 42%; top: 88%; height: 2px;
+  background: rgba(255, 244, 227, 0.13);
+}
+.intro__barfill {
+  display: block; height: 100%; width: 0;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(255, 122, 47, 0.7);
+}
+.intro__pct { font-size: 10px; letter-spacing: 0.18em; color: rgba(255, 244, 227, 0.5); }
 .intro__lamp {
   position: absolute; width: 4px; height: 4px; border-radius: 50%;
   background: rgba(255, 244, 227, 0.14);
@@ -510,12 +520,6 @@ html.intro-on .intro {
   pointer-events: none;
 }
 .intro__row { display: flex; justify-content: space-between; align-items: flex-end; }
-.intro__count {
-  font-family: var(--font-display), "Arial Narrow", sans-serif;
-  font-size: 46px; line-height: 0.9; letter-spacing: -0.01em;
-  text-transform: uppercase; color: var(--ink); margin-top: 6px;
-  font-variant-numeric: tabular-nums;
-}
 .intro__skip {
   pointer-events: auto;
   border: 1px solid var(--hair); background: none; color: var(--ink);
@@ -526,7 +530,6 @@ html.intro-on .intro {
 .intro__skip:hover { border-color: var(--signal); color: var(--signal); }
 @media (max-width: 640px) {
   .intro__hud { padding: 20px 18px; }
-  .intro__count { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.intro-on .intro { display: none; }
