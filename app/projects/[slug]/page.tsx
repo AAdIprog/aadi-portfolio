@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </Reveal>
 
       <Reveal delay={60}>
-        <dl className="mt-12 grid gap-6 border-y border-[color:var(--hair)] py-6 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-6 border-t border-[color:var(--hair)] py-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="mono">Status</dt>
             <dd className="mt-2 text-[14.5px]">{p.status}</dd>
