@@ -113,7 +113,7 @@ export default function Home() {
                     <p className="mono mt-3">Role · {p.role}</p>
                   </div>
                   <p className="mono justify-self-start sm:justify-self-end">
-                    {p.statusKind === "merged" ? "Merged" : "Status"} · {p.status}
+                    {p.statusKind === "merged" ? "Merged" : `Status · ${p.status}`}
                   </p>
                 </TransitionLink>
               </Reveal>

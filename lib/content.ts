@@ -63,7 +63,7 @@ export const featured: Project[] = [
     roleNote:
       "The optimiser and the solver are my teammates' work, not mine. My part was the research that framed the problem and the data the model was tested against.",
     stack: [TBC],
-    status: "Smart India Hackathon, round two",
+    status: "Smart India Hackathon",
     statusKind: "team",
     outcome: "Reached the second round at Smart India Hackathon; not shortlisted for the offline finals.",
     links: [],
