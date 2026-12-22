@@ -5,20 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "var(--bg)",
-        raise: "var(--bg-raise)",
+        paper: "rgb(var(--paper-rgb) / <alpha-value>)",
         ink: "rgb(var(--ink-rgb) / <alpha-value>)",
-        dim: "rgb(var(--dim-rgb) / <alpha-value>)",
-        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
-        amber: "rgb(var(--accent2-rgb) / <alpha-value>)",
-        line: "var(--line)",
+        signal: "rgb(var(--signal-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      maxWidth: { shell: "1180px" },
+      maxWidth: { shell: "1200px" },
     },
   },
   plugins: [],

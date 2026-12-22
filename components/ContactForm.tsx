@@ -27,42 +27,42 @@ export default function ContactForm({ email }: { email: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="panel corner relative p-5 sm:p-6">
+    <form onSubmit={onSubmit} noValidate className="relative">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="label">Name</span>
+          <span className="mono">Name</span>
           <input
             name="name"
             required
-            className="mt-2 w-full border border-line bg-transparent px-3 py-2.5 font-mono text-[12px] text-ink placeholder:text-dim/60"
+            className="mt-2 w-full rounded-lg bg-[color:var(--paper-2)] px-3 py-3 text-[15px] outline-none placeholder:text-[color:var(--ink-45)]"
             placeholder="Your name"
           />
         </label>
         <label className="block">
-          <span className="label">Email</span>
+          <span className="mono">Email</span>
           <input
             name="email"
             type="email"
             required
-            className="mt-2 w-full border border-line bg-transparent px-3 py-2.5 font-mono text-[12px] text-ink placeholder:text-dim/60"
+            className="mt-2 w-full rounded-lg bg-[color:var(--paper-2)] px-3 py-3 text-[15px] outline-none placeholder:text-[color:var(--ink-45)]"
             placeholder="you@example.com"
           />
         </label>
       </div>
       <label className="mt-4 block">
-        <span className="label">Message</span>
+        <span className="mono">Message</span>
         <textarea
           name="message"
           required
           rows={5}
-          className="mt-2 w-full resize-y border border-line bg-transparent px-3 py-2.5 font-mono text-[12px] text-ink placeholder:text-dim/60"
+          className="mt-2 w-full resize-y rounded-lg bg-[color:var(--paper-2)] px-3 py-3 text-[15px] outline-none placeholder:text-[color:var(--ink-45)]"
           placeholder="What are we building?"
         />
       </label>
 
       <div className="mt-4 flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-solid">Transmit</button>
-        <p aria-live="polite" className={`text-[12px] ${state.kind === "error" ? "text-[color:var(--accent-2)]" : "text-dim"}`}>
+        <button type="submit" className="sweep press">Transmit</button>
+        <p aria-live="polite" className={`text-[12px] ${state.kind === "error" ? "text-[color:var(--signal)]" : "text-[color:var(--ink-45)]"}`}>
           {state.message ?? "No tracking, no CRM. This opens your mail app."}
         </p>
       </div>

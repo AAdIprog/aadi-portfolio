@@ -1,111 +1,138 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import Tbc from "@/components/Tbc";
-import { featured, profile, contact } from "@/lib/content";
+import Magnetic from "@/components/Magnetic";
+import Rolling from "@/components/Rolling";
+import TransitionLink from "@/components/TransitionLink";
+import { featured, profile } from "@/lib/content";
+
+const shown = featured.slice(0, 3);
 
 export default function Home() {
   return (
     <>
-      {/* ---------- RUNWAY ---------- */}
-      <section className="mx-auto flex min-h-[92svh] max-w-shell flex-col justify-end px-5 pb-16 pt-32 sm:px-8">
+      {/* ---------------- hero ---------------- */}
+      <section className="mx-auto max-w-shell px-5 pb-16 pt-[clamp(3rem,10vh,7rem)] sm:px-8">
         <Reveal>
-          <p className="label label-accent">00 / Runway · {profile.base}</p>
+          <p className="mono">Frontend and full stack · {profile.base}</p>
         </Reveal>
 
         <Reveal delay={60}>
-          <h1 className="display mt-5 text-[clamp(3rem,12vw,9rem)] text-ink">
-            Aadi
-            <br />
-            Shah<span className="text-accent">.</span>
+          <h1 className="display h1 mt-6 max-w-[15ch]">
+            Interfaces that <span className="accent">hold</span> up.
           </h1>
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="lede mt-6 max-w-[52ch] text-ink/80">{profile.positioning}</p>
+          <p className="lede mt-8">
+            I&apos;m Aadi. I build them in React and TypeScript, and I spend the last ten percent on the parts people
+            feel but never notice: the press, the transition, the moment a slow image arrives.
+          </p>
         </Reveal>
 
         <Reveal delay={180}>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/projects" className="btn btn-solid">
-              View missions
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Magnetic strength={7}>
+              <Link href="/projects" className="sweep press">
+                See the work
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Magnetic>
+            <Link href="/contact" className="mono underline-grow">
+              Or say hello
             </Link>
-            <Link href="/contact" className="btn">
-              Open a channel
-            </Link>
-            <span className="chip">Call sign {profile.callsign}</span>
-            <span className="chip">Graduating {profile.graduation}</span>
           </div>
         </Reveal>
       </section>
 
-      {/* ---------- READOUT STRIP ---------- */}
-      <section aria-label="At a glance" className="border-y border-line bg-[color:var(--bg-raise)]/60">
-        <div className="mx-auto grid max-w-shell grid-cols-2 gap-px px-5 sm:px-8 md:grid-cols-4">
+      {/* ---------------- receipts ---------------- */}
+      <section className="mx-auto max-w-shell px-5 sm:px-8" aria-label="At a glance">
+        <div className="rule" />
+        <dl className="grid grid-cols-1 gap-y-8 py-10 sm:grid-cols-3">
           {[
-            { k: "Base", v: profile.base },
-            { k: "Specialisation", v: profile.specialisation },
-            { k: "Training", v: profile.training },
-            { k: "Open source", v: "Merged into KubeStellar, OpenKruise" },
-          ].map((item) => (
-            <div key={item.k} className="border-l border-line px-4 py-5 first:border-l-0">
-              <p className="label">{item.k}</p>
-              <p className="mt-2 text-[13.5px] leading-snug text-ink/85">{item.v}</p>
-            </div>
+            { k: "Merged pull requests", v: "13", note: "into other people's repos" },
+            { k: "Repositories", v: "8", note: "KubeStellar, OpenKruise, omegaUp" },
+            { k: "Projects on this site", v: "4", note: "each with its real status" },
+          ].map((s, i) => (
+            <Reveal key={s.k} delay={i * 70}>
+              <div className="flex items-baseline gap-4">
+                <dd className="display text-[clamp(2.6rem,5vw,3.6rem)] leading-none">
+                  <Rolling value={s.v} />
+                </dd>
+                <div>
+                  <dt className="mono">{s.k}</dt>
+                  <p className="mt-1 text-[13px] text-[color:var(--ink-45)]">{s.note}</p>
+                </div>
+              </div>
+            </Reveal>
           ))}
-        </div>
+        </dl>
+        <div className="rule" />
       </section>
 
-      {/* ---------- FEATURED MISSIONS ---------- */}
-      <section className="mx-auto max-w-shell px-5 py-20 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="label label-accent">02 / Mission logs</p>
-            <h2 className="headline mt-3 text-ink">Three on the board</h2>
-          </div>
-          <Link href="/projects" className="link font-mono text-[11px] uppercase tracking-[0.16em] text-dim">
-            All missions
+      {/* ---------------- work ---------------- */}
+      <section className="mx-auto max-w-shell px-5 pt-20 sm:px-8">
+        <div className="flex items-baseline justify-between">
+          <h2 className="mono">Selected work</h2>
+          <Link href="/projects" className="mono underline-grow">
+            All four
           </Link>
         </div>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
-          {featured.map((p, i) => (
+        <ul className="mt-6">
+          {shown.map((p, i) => (
             <li key={p.slug}>
-              <Reveal delay={i * 70}>
-                <Link
+              <Reveal delay={i * 60}>
+                <TransitionLink
                   href={`/projects/${p.slug}`}
-                  className="corner panel group relative flex h-full flex-col p-5 transition-colors hover:border-accent/50"
+                  className="row-link group grid items-center gap-6 border-t border-[color:var(--hair)] py-8 sm:grid-cols-[1fr_320px]"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="label">0{i + 1}</span>
-                    <span className="chip">{p.statusKind === "unknown" ? <Tbc value="TBC" /> : p.statusKind}</span>
+                  <div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="mono">0{i + 1}</span>
+                      <h3 className="h3 row-title">{p.name}</h3>
+                      <span className="row-arrow mono">↗</span>
+                    </div>
+                    <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-[color:var(--ink-70)]">
+                      {p.objective}
+                    </p>
+                    <p className="mono mt-3">Role · {p.role}</p>
                   </div>
-                  <h3 className="mt-6 font-display text-[26px] uppercase leading-none text-ink group-hover:text-accent">
-                    {p.name}
-                  </h3>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-dim">{p.objective}</p>
-                  <p className="mt-auto pt-6 font-mono text-[10.5px] uppercase tracking-[0.14em] text-dim">
-                    Role · {p.role}
+                  <p className="mono justify-self-start sm:justify-self-end">
+                    {p.statusKind === "merged" ? "Merged" : "Status"} · {p.status}
                   </p>
-                </Link>
+                </TransitionLink>
               </Reveal>
             </li>
           ))}
         </ul>
+        <div className="rule" />
       </section>
 
-      {/* ---------- CONTACT TEASER ---------- */}
-      <section className="border-t border-line">
-        <div className="mx-auto flex max-w-shell flex-col gap-6 px-5 py-16 sm:px-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="label label-accent">05 / Radio tower</p>
-            <h2 className="headline mt-3 text-ink">Say something</h2>
-            <p className="lede mt-4">
-              Mail lands in my inbox directly. No form, no CRM, no sequence.
-            </p>
-          </div>
-          <a href={`mailto:${contact.email}`} className="btn btn-solid">
-            {contact.email}
-          </a>
+      {/* ---------------- how I work ---------------- */}
+      <section className="mx-auto max-w-shell px-5 pt-20 sm:px-8">
+        <h2 className="mono">How I work</h2>
+        <div className="mt-6 grid gap-px sm:grid-cols-3">
+          {[
+            {
+              t: "Ship the awkward part first",
+              d: "The loading state, the empty state, the error nobody designed. If those are wrong, the pretty screen is a lie.",
+            },
+            {
+              t: "Say what I actually did",
+              d: "If a teammate wrote the solver, the case study says so. Every project here carries its real role and status.",
+            },
+            {
+              t: "Measure, then trim",
+              d: "Motion that earns its place stays. Motion that only decorates gets cut, because it costs frames on a mid-range phone.",
+            },
+          ].map((c, i) => (
+            <Reveal key={c.t} delay={i * 70}>
+              <div className="border-t border-[color:var(--hair)] pt-5 sm:border-t-0 sm:border-l sm:pl-6 sm:pt-0">
+                <h3 className="text-[17px] font-medium tracking-[-0.01em]">{c.t}</h3>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[color:var(--ink-70)]">{c.d}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

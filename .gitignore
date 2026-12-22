@@ -6,3 +6,5 @@ out
 .DS_Store
 *.log
 NOTES-reels.md
+tsconfig.tsbuildinfo
+*.tsbuildinfo

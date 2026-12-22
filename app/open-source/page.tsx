@@ -3,57 +3,49 @@ import Reveal from "@/components/Reveal";
 import { openSource } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Squadron ops",
-  description: "Open-source contributions: what changed, where, and whether it merged.",
-};
-
-const statusStyle: Record<string, string> = {
-  merged: "border-accent/50 text-accent",
-  open: "border-[color:var(--accent-2)]/60 text-[color:var(--accent-2)]",
-  "in review": "border-[color:var(--accent-2)]/60 text-[color:var(--accent-2)]",
-  unknown: "border-line text-dim",
+  title: "Open source",
+  description: "Contributions Aadi Shah made to other people's projects, with a link to each pull request.",
 };
 
 export default function OpenSourcePage() {
   return (
-    <div className="mx-auto max-w-shell px-5 pb-24 pt-32 sm:px-8">
+    <div className="mx-auto max-w-shell px-5 pb-24 pt-14 sm:px-8">
       <Reveal>
-        <p className="label label-accent">03 / Squadron ops</p>
-        <h1 className="headline mt-3 max-w-[18ch] text-ink">Work that other people reviewed</h1>
-        <p className="lede mt-5">
-          Every entry links to the pull request. Nothing here is a count I cannot point at.
+        <p className="mono">Open source</p>
+        <h1 className="display h1 mt-4 max-w-[14ch]">
+          Code other people <span className="accent">reviewed</span>.
+        </h1>
+        <p className="lede mt-6">
+          Every entry links to the pull request. No counts I cannot point at, and a proposal is called a proposal.
         </p>
       </Reveal>
 
-      <ul className="mt-12 divide-y divide-[color:var(--line)] border-y border-line">
+      <ul className="mt-14">
         {openSource.map((o, i) => (
           <li key={o.reference + i}>
-            <Reveal delay={i * 50}>
-              <div className="grid items-baseline gap-3 py-5 md:grid-cols-[160px_minmax(0,1fr)_auto]">
-                <p className="font-display text-[19px] uppercase text-ink">{o.project}</p>
+            <Reveal delay={i * 45}>
+              <div className="grid items-baseline gap-2 border-t border-[color:var(--hair)] py-6 sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:gap-8">
+                <p className="text-[16px] font-medium">{o.project}</p>
                 <div>
-                  <p className="text-[14px] text-ink/85">{o.what}</p>
-                  <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-dim">
+                  <p className="text-[15px] text-[color:var(--ink-70)]">{o.what}</p>
+                  <p className="mono mt-1">
                     {o.href ? (
-                      <a className="link" href={o.href} target="_blank" rel="noreferrer noopener">
+                      <a className="underline-grow" href={o.href} target="_blank" rel="noreferrer noopener">
                         {o.reference} ↗
                       </a>
                     ) : (
-                      <span className="tbc">{o.reference === "TBC" ? "link to confirm" : o.reference}</span>
+                      <span className="tbc-flag">link to confirm</span>
                     )}
                   </p>
                 </div>
-                <span className={`chip ${statusStyle[o.status]}`}>{o.status === "unknown" ? "to confirm" : o.status}</span>
+                <span className={`mono sm:text-right ${o.status === "merged" ? "!text-[color:var(--signal)]" : ""}`}>
+                  {o.status === "unknown" ? "to confirm" : o.status}
+                </span>
               </div>
             </Reveal>
           </li>
         ))}
       </ul>
-
-      <p className="mt-8 max-w-[60ch] text-[13px] leading-relaxed text-dim">
-        If a proposal or application of mine is ever mentioned anywhere else, it is a proposal until it is a
-        selection. Nothing on this page has been promoted beyond what the linked PR shows.
-      </p>
     </div>
   );
 }

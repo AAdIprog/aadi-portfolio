@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
+import Shot from "@/components/Shot";
 import Tbc from "@/components/Tbc";
 import { featured } from "@/lib/content";
 
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = featured.find((p) => p.slug === slug);
-  if (!project) return { title: "Mission not found" };
+  if (!project) return { title: "Not found" };
   return { title: project.name, description: project.objective };
 }
 
@@ -30,43 +31,39 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   ];
 
   return (
-    <article className="mx-auto max-w-shell px-5 pb-24 pt-32 sm:px-8">
+    <article className="mx-auto max-w-shell px-5 pb-24 pt-12 sm:px-8">
       <Reveal>
-        <Link href="/projects" className="label hover:text-accent">
-          ← Mission logs
+        <Link href="/projects" className="mono underline-grow">
+          ← Work
         </Link>
-        <h1 className="display mt-5 text-[clamp(2.2rem,6vw,4.4rem)] text-ink">{p.name}</h1>
-        <p className="lede mt-4 text-ink/85">{p.objective}</p>
+        <h1 className="display h1 mt-6 max-w-[16ch]">{p.name}</h1>
+        <p className="lede mt-5">{p.objective}</p>
       </Reveal>
 
-      <Reveal delay={70}>
-        <dl className="panel corner relative mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-4">
-          <div className="px-5 py-4">
-            <dt className="label">Status</dt>
-            <dd className="mt-2 text-[13.5px] text-ink">{p.status}</dd>
+      <Reveal delay={60}>
+        <dl className="mt-12 grid gap-6 border-y border-[color:var(--hair)] py-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt className="mono">Status</dt>
+            <dd className="mt-2 text-[14.5px]">{p.status}</dd>
           </div>
-          <div className="px-5 py-4">
-            <dt className="label">My role</dt>
-            <dd className="mt-2 text-[13.5px] text-ink">
-              {p.role === "TBC" ? <Tbc value="TBC" /> : p.role}
-            </dd>
+          <div>
+            <dt className="mono">My role</dt>
+            <dd className="mt-2 text-[14.5px]">{p.role === "TBC" ? <Tbc value="TBC" /> : p.role}</dd>
           </div>
-          <div className="px-5 py-4">
-            <dt className="label">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-1.5">
+          <div>
+            <dt className="mono">Stack</dt>
+            <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[14.5px]">
               {p.stack.map((s) => (
-                <span key={s} className="chip">
-                  {s === "TBC" ? <Tbc value="TBC" /> : s}
-                </span>
+                <span key={s}>{s === "TBC" ? <Tbc value="TBC" /> : s}</span>
               ))}
             </dd>
           </div>
-          <div className="px-5 py-4">
-            <dt className="label">Links</dt>
-            <dd className="mt-2 space-y-1 text-[13.5px]">
+          <div>
+            <dt className="mono">Links</dt>
+            <dd className="mt-2 space-y-1 text-[14.5px]">
               {p.links.length === 0 && <Tbc value="TBC" />}
               {p.links.map((l) => (
-                <a key={l.href} className="link block" href={l.href} target="_blank" rel="noreferrer noopener">
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="block underline-grow">
                   {l.label} ↗
                 </a>
               ))}
@@ -76,27 +73,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </Reveal>
 
       {p.roleNote && (
-        <p className="mt-6 max-w-[70ch] border-l-2 border-[color:var(--accent-2)] pl-4 text-[13.5px] leading-relaxed text-dim">
+        <p className="mt-8 max-w-[62ch] border-l-2 border-[color:var(--signal)] pl-4 text-[14.5px] leading-relaxed text-[color:var(--ink-70)]">
           {p.roleNote}
         </p>
       )}
 
-      <div className="mt-12 divide-y divide-[color:var(--line)] border-y border-line">
+      {p.slug === "kubestellar-thanos-card" && (
+        <div className="mt-12">
+          <Shot src="/shots/kubestellar.png" alt="The Thanos status card pull request in the KubeStellar console" priority />
+          <p className="mono mt-3">The merged pull request, as it appears on GitHub.</p>
+        </div>
+      )}
+
+      <div className="mt-14">
         {rows.map((r, i) => (
           <Reveal key={r.k} delay={i * 40}>
-            <div className="grid gap-2 py-6 md:grid-cols-[240px_minmax(0,1fr)]">
-              <h2 className="label label-accent pt-1">{r.k}</h2>
-              <p className="max-w-[68ch] text-[14.5px] leading-relaxed text-dim">
+            <div className="grid gap-2 border-t border-[color:var(--hair)] py-7 md:grid-cols-[220px_minmax(0,1fr)]">
+              <h2 className="mono pt-1">{r.k}</h2>
+              <p className="max-w-[64ch] text-[15px] leading-relaxed text-[color:var(--ink-70)]">
                 {r.v === "TBC" ? <Tbc value="TBC" /> : r.v}
               </p>
             </div>
           </Reveal>
         ))}
       </div>
-
-      <p className="mt-8 font-mono text-[10.5px] uppercase tracking-[0.14em] text-dim">
-        Screenshots and clips: <Tbc value="TBC" />
-      </p>
     </article>
   );
 }

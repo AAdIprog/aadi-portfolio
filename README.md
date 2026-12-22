@@ -9,8 +9,7 @@ unmounts between routes; each route gives it a different flight path.
 
 - Next.js (App Router) + React + TypeScript
 - Tailwind CSS with design tokens in `app/globals.css` (no inline CSS in JSX)
-- React Three Fiber + three.js for the jet
-- Framer Motion for page and UI motion
+- No animation library: the motion is CSS transitions plus a few small hooks
 - Content lives in `lib/content.ts` as typed local data. No CMS in v1.
 
 ## Running it
@@ -33,12 +32,14 @@ pnpm build && pnpm start
 | `/stack` | Cockpit panel | Tools as switches, no invented percentages |
 | `/contact` | Radio tower | Email, GitHub, and a message form |
 | `/review` | — | Private list of every fact still marked to confirm |
+| `not-found` | — | The 404, built as a page rather than a default |
 
-## Themes
+## Design tokens
 
-`app/globals.css` holds two token sets. The cockpit HUD is the default
-(`<html data-theme="cockpit">`). The golden-hour variant is the same components
-with `<html data-theme="golden">` — a token swap, nothing else.
+Everything lives in `app/globals.css`: paper, ink, one signal colour, one
+hairline. Changing the palette is a three-line edit, and the loud colour is
+deliberately used on a single word or a hover state rather than spread across
+buttons.
 
 ## Honesty rules
 

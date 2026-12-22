@@ -4,19 +4,20 @@ import StackPanel from "@/components/StackPanel";
 import { stackGroups } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Cockpit panel",
+  title: "Stack",
   description: "The tools Aadi Shah actually reaches for, with no invented percentages.",
 };
 
 export default function StackPage() {
   return (
-    <div className="mx-auto max-w-shell px-5 pb-24 pt-32 sm:px-8">
+    <div className="mx-auto max-w-shell px-5 pb-24 pt-14 sm:px-8">
       <Reveal>
-        <p className="label label-accent">04 / Cockpit panel</p>
-        <h1 className="headline mt-3 max-w-[16ch] text-ink">The switches I actually use</h1>
-        <p className="lede mt-5">
-          Flip one to see it light up. No percentage bars, because a number out of a hundred would be a made-up
-          number.
+        <p className="mono">Stack</p>
+        <h1 className="display h1 mt-4 max-w-[13ch]">
+          The tools I <span className="accent">reach</span> for.
+        </h1>
+        <p className="lede mt-6">
+          Flip a switch to see it light up. No percentage bars, because a number out of a hundred would be invented.
         </p>
       </Reveal>
       <Reveal delay={70}>
