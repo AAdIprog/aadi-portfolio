@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type State = { kind: "idle" | "error" | "sent"; message?: string };
 
 export default function ContactForm({ email }: { email: string }) {
   const [state, setState] = useState<State>({ kind: "idle" });
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);

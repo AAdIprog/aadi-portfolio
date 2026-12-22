@@ -151,7 +151,7 @@ export default function JetScene({ reduced }: { reduced: boolean }) {
       dpr={[1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       camera={{ position: [0, 0, 9], fov: 34 }}
-      style={{ pointerEvents: "none" }}
+      style={{ pointerEvents: "auto" }}
       frameloop={reduced ? "demand" : "always"}
     >
       <ambientLight intensity={0.55} />

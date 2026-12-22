@@ -41,7 +41,7 @@ export default function Nav() {
       <div className="border-b border-line bg-[color:var(--bg)] backdrop-blur-md">
         <div className="mx-auto flex max-w-shell items-center gap-4 px-5 py-3 sm:px-8">
           <Link href="/" className="flex items-baseline gap-2" aria-label="Aadi Shah, home">
-            <span className="font-display text-[15px] font-700 uppercase tracking-[0.18em] text-ink">Aadi Shah</span>
+            <span className="font-display text-[15px] font-bold uppercase tracking-[0.18em] text-ink">Aadi Shah</span>
             <span className="label label-accent hidden sm:inline">EDDIE</span>
           </Link>
 
