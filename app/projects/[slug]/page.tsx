@@ -50,25 +50,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <dt className="mono">My role</dt>
             <dd className="mt-2 text-[14.5px]">{p.role === "TBC" ? <Tbc value="TBC" /> : p.role}</dd>
           </div>
-          <div>
-            <dt className="mono">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[14.5px]">
-              {p.stack.map((s) => (
-                <span key={s}>{s === "TBC" ? <Tbc value="TBC" /> : s}</span>
-              ))}
-            </dd>
-          </div>
-          <div>
-            <dt className="mono">Links</dt>
-            <dd className="mt-2 space-y-1 text-[14.5px]">
-              {p.links.length === 0 && <Tbc value="TBC" />}
-              {p.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="block underline-grow">
-                  {l.label} ↗
-                </a>
-              ))}
-            </dd>
-          </div>
+          {p.stack.filter((s) => s !== TBC).length > 0 && (
+            <div>
+              <dt className="mono">Stack</dt>
+              <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[14.5px]">
+                {p.stack
+                  .filter((s) => s !== TBC)
+                  .map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+              </dd>
+            </div>
+          )}
+          {p.links.length > 0 && (
+            <div>
+              <dt className="mono">Links</dt>
+              <dd className="mt-2 space-y-1 text-[14.5px]">
+                {p.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="block underline-grow">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
       </Reveal>
 
