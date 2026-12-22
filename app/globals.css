@@ -107,8 +107,8 @@ p, h1, h2, h3, h4 { margin: 0; }
 
 .hero-name {
   display: block;
-  font-size: clamp(3.4rem, 13.2vw, 12rem);
-  line-height: 0.82;
+  font-size: clamp(3.8rem, 19vw, 17rem);
+  line-height: 0.8;
   letter-spacing: -0.005em;
   margin-top: clamp(1.2rem, 3vw, 2.4rem);
 }
@@ -118,7 +118,16 @@ p, h1, h2, h3, h4 { margin: 0; }
   transition: transform 0.5s var(--ease-out), color 0.3s var(--ease);
   will-change: transform;
 }
-.hero-dot { color: var(--signal); }
+.hero-pip {
+  display: inline-block;
+  width: 0.13em; height: 0.13em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--signal);
+  vertical-align: 0.06em;
+}
+
+/* on narrow screens the sun would sit behind the name, so it steps back */
 .h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
 .h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); }
 
@@ -423,4 +432,10 @@ p, h1, h2, h3, h4 { margin: 0; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* hero on narrow screens: the sun steps behind and below the name */
+@media (max-width: 640px) {
+  .sky__sun { width: 62vw; right: -20%; top: 34%; opacity: 0.5; }
+  .hero-name { font-size: clamp(3.2rem, 20vw, 6rem); }
 }

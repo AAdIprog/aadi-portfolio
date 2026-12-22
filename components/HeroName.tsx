@@ -55,7 +55,7 @@ export default function HeroName({ first, last }: { first: string; last: string 
       </span>
       <span className="hero-line" aria-hidden="true">
         {word(last, first.length)}
-        <span className="hero-dot">.</span>
+        <span className="hero-pip" aria-hidden="true" />
       </span>
     </h1>
   );
