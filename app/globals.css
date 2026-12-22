@@ -108,7 +108,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 .hero-name {
   display: block;
   font-size: clamp(3.8rem, 19vw, 17rem);
-  line-height: 0.8;
+  line-height: 0.88;
   letter-spacing: -0.005em;
   margin-top: clamp(1.2rem, 3vw, 2.4rem);
 }
@@ -120,11 +120,11 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 .hero-pip {
   display: inline-block;
-  width: 0.13em; height: 0.13em;
-  margin-left: 0.04em;
+  width: 0.1em; height: 0.1em;
+  margin-left: 0.05em;
   border-radius: 50%;
   background: var(--signal);
-  vertical-align: 0.06em;
+  vertical-align: 0;
 }
 
 /* on narrow screens the sun would sit behind the name, so it steps back */
@@ -155,11 +155,21 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* the golden-hour scene behind the hero */
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .sky__sun {
-  position: absolute; right: 6%; top: 20%; width: min(44vw, 520px); aspect-ratio: 1;
+  position: absolute; right: 1.5%; top: 14%; width: min(40vw, 460px); aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #ffdca4 0%, #ffc069 45%, rgba(255, 154, 74, 0.35) 70%, transparent 72%);
-  filter: blur(0.4px);
-  opacity: 0.9;
+  /* long falloff, no hard rim: it has to read as light, not as a disc */
+  background: radial-gradient(
+    circle at 50% 50%,
+    #fff5dd 0%,
+    #ffdfae 14%,
+    #ffc286 28%,
+    rgba(255, 160, 90, 0.62) 44%,
+    rgba(255, 130, 55, 0.28) 62%,
+    rgba(255, 115, 45, 0.1) 78%,
+    transparent 94%
+  );
+  filter: blur(3px);
+  opacity: 0.95;
 }
 .sky__hills { position: absolute; inset-inline: 0; bottom: 0; height: 34%; }
 .sky__runway {
@@ -436,6 +446,6 @@ p, h1, h2, h3, h4 { margin: 0; }
 
 /* hero on narrow screens: the sun steps behind and below the name */
 @media (max-width: 640px) {
-  .sky__sun { width: 62vw; right: -20%; top: 34%; opacity: 0.5; }
+  .sky__sun { width: min(56vw, 300px); right: -12%; top: 36%; opacity: 0.7; }
   .hero-name { font-size: clamp(3.2rem, 20vw, 6rem); }
 }
