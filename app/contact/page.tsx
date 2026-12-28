@@ -52,7 +52,7 @@ export default function ContactPage() {
             rel="noreferrer noopener"
             className="mt-2 block underline-grow text-[15px]"
           >
-            linkedin.com/in/aadishah- ↗
+            linkedin.com/in/aadishah ↗
           </a>
         </div>
       </div>

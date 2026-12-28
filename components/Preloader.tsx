@@ -291,7 +291,9 @@ export default function Preloader() {
       if (bar.current) bar.current.style.opacity = String(ground);
 
       if (shell.current) shell.current.style.opacity = String(1 - out);
-      if (hud.current) hud.current.style.opacity = String(1 - out);
+      // the HUD's top row sits in the header's band, so it goes before the
+      // overlay turns see-through and the two texts start overlapping
+      if (hud.current) hud.current.style.opacity = String(Math.max(0, 1 - out * 4));
       if (sun.current) sun.current.style.opacity = String(0.7 + 0.25 * out);
 
       if (out >= 1) finish();
