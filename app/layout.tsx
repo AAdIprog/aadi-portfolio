@@ -13,8 +13,18 @@ import Preloader from "@/components/Preloader";
  */
 const introBoot = `try{if(!sessionStorage.getItem("as-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on")}}catch(e){}`;
 
+/**
+ * Absolute URLs in the metadata (the link preview image) resolve against this.
+ * Production keeps its own domain; a preview deployment points at itself so the
+ * preview link previews correctly too.
+ */
+const siteUrl =
+  process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && process.env.VERCEL_BRANCH_URL
+    ? `https://${process.env.VERCEL_BRANCH_URL}`
+    : "https://aadi-portfolio-rho.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aadi-portfolio-rho.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Aadi Shah — frontend and full-stack developer",
     template: "%s — Aadi Shah",
