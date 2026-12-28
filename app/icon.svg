@@ -8,5 +8,5 @@
     </radialGradient>
   </defs>
   <circle cx="22.5" cy="10.5" r="9.5" fill="url(#sun)"/>
-  <path d="M3 27 L29 12.5" stroke="#f3eee6" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/>
+  <path d="M3 27 L29 12.5" stroke="#f3eee6" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
 </svg>
